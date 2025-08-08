@@ -1,0 +1,2490 @@
+    
+    <script>
+        // Performance tracking
+        let performanceMetrics = {
+            loadTime: 0,
+            interactive: 0,
+            scrollEvents: 0
+        };
+
+        // Loading Screen Management
+        window.addEventListener('load', () => {
+            performanceMetrics.loadTime = performance.now();
+            setTimeout(() => {
+                document.getElementById('loadingOverlay').classList.add('hidden');
+                initializeAnimations();
+            }, 1000);
+        });
+
+        // Matrix Rain Effect
+        function createMatrixRain() {
+            const matrixContainer = document.getElementById('matrixRain');
+            const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%^&*(){}[]|\\:;\"<>?,./';
+            
+            for (let i = 0; i < 50; i++) {
+                const column = document.createElement('div');
+                column.className = 'matrix-column';
+                column.style.left = Math.random() * 100 + '%';
+                column.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                column.style.animationDelay = Math.random() * 2 + 's';
+                
+                let columnText = '';
+                for (let j = 0; j < 20; j++) {
+                    columnText += characters.charAt(Math.floor(Math.random() * characters.length)) + '<br>';
+                }
+                column.innerHTML = columnText;
+                matrixContainer.appendChild(column);
+            }
+        }
+
+        // Code Animation in Presentation Section
+        function animateCode() {
+            const codeContainer = document.getElementById('codeAnimation');
+            const codeLines = [
+                '// FNT - Fantom Network Technologies',
+                'const digitalTransformation = {',
+                '  web: "React, Vue.js, Next.js",',
+                '  mobile: "React Native, Flutter",',
+                '  backend: "Node.js, Python, PHP",',
+                '  database: "MongoDB, PostgreSQL",',
+                '  security: "Ethical Hacking, Pentesting",',
+                '  deployment: "AWS, Docker, CI/CD"',
+                '};',
+                '',
+                'function buildFuture(idea) {',
+                '  const project = new Innovation(idea);',
+                '  project.addSecurity("maximum");',
+                '  project.optimize("performance");',
+                '  return project.deploy("success");',
+                '}',
+                '',
+                '// Transforming Africa digitally',
+                'console.log("Excellence in every line of code");'
+            ];
+
+            codeLines.forEach((line, index) => {
+                setTimeout(() => {
+                    const lineDiv = document.createElement('div');
+                    lineDiv.className = 'code-line';
+                    lineDiv.style.animationDelay = (index * 0.1) + 's';
+                    lineDiv.textContent = line;
+                    codeContainer.appendChild(lineDiv);
+                }, index * 200);
+            });
+        }
+
+        // Enhanced Navigation
+        function setupNavigation() {
+            const navbar = document.getElementById('navbar');
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            let isMenuOpen = false;
+
+            // Smooth scroll for all navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                        
+                        // Close mobile menu if open
+                        if (isMenuOpen) {
+                            mobileMenu.classList.remove('open');
+                            isMenuOpen = false;
+                        }
+                    }
+                });
+            });
+
+            // Mobile menu toggle
+            mobileMenuBtn.addEventListener('click', () => {
+                isMenuOpen = !isMenuOpen;
+                mobileMenu.classList.toggle('open');
+            });
+
+            // Navbar scroll effects
+            let lastScrollY = 0;
+            window.addEventListener('scroll', () => {
+                const scrollY = window.scrollY;
+                
+                if (scrollY > 100) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+
+                // Hide navbar on scroll down, show on scroll up
+                if (scrollY > lastScrollY && scrollY > 500) {
+                    navbar.style.transform = 'translateY(-100%)';
+                } else {
+                    navbar.style.transform = 'translateY(0)';
+                }
+                lastScrollY = scrollY;
+            });
+        }
+
+        // Advanced Scroll Animations
+        function setupScrollAnimations() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        performanceMetrics.scrollEvents++;
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all scroll-animate elements
+            document.querySelectorAll('.scroll-animate, .scroll-animate-left, .scroll-animate-right').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        // Enhanced Particle System
+        function createAdvancedParticles() {
+            function createParticle() {
+                const particle = document.createElement('div');
+                const size = Math.random() * 6 + 2;
+                const opacity = Math.random() * 0.6 + 0.2;
+                const color = Math.random() > 0.5 ? '0, 212, 170' : '0, 255, 159';
+                
+                particle.style.cssText = `
+                    position: fixed;
+                    width: ${size}px;
+                    height: ${size}px;
+                    background: radial-gradient(circle, rgba(${color}, ${opacity}) 0%, transparent 70%);
+                    border-radius: 50%;
+                    left: ${Math.random() * 100}vw;
+                    top: 100vh;
+                    pointer-events: none;
+                    z-index: -1;
+                    box-shadow: 0 0 ${size * 2}px rgba(${color}, ${opacity * 0.5});
+                `;
+                
+                document.body.appendChild(particle);
+                
+                const duration = 3000 + Math.random() * 4000;
+                const drift = (Math.random() - 0.5) * 300;
+                const rotation = Math.random() * 360;
+                
+                particle.animate([
+                    { 
+                        transform: `translateY(0px) translateX(0px) scale(0) rotate(0deg)`, 
+                        opacity: 0 
+                    },
+                    { 
+                        transform: `translateY(-50vh) translateX(${drift/2}px) scale(1) rotate(${rotation/2}deg)`, 
+                        opacity: opacity,
+                        offset: 0.5
+                    },
+                    { 
+                        transform: `translateY(-100vh) translateX(${drift}px) scale(0) rotate(${rotation}deg)`, 
+                        opacity: 0 
+                    }
+                ], {
+                    duration: duration,
+                    easing: 'cubic-bezier(0.4, 0, 0.2, 1)'
+                }).addEventListener('finish', () => {
+                    particle.remove();
+                });
+            }
+            
+            // Create particles continuously
+            setInterval(createParticle, 150);
+        }
+
+        // Typing Effect
+        function initTypingEffect() {
+            const subtitle = document.querySelector('.hero-subtitle .typing-effect');
+            if (subtitle) {
+                const text = 'Nous créons l\'avenir numérique de l\'Afrique.';
+                subtitle.textContent = '';
+                let i = 0;
+                
+                const typeWriter = () => {
+                    if (i < text.length) {
+                        subtitle.textContent += text.charAt(i);
+                        i++;
+                        setTimeout(typeWriter, 50);
+                    } else {
+                        setTimeout(() => {
+                            subtitle.style.borderRight = 'none';
+                        }, 1000);
+                    }
+                };
+                
+                setTimeout(typeWriter, 2000);
+            }
+        }
+
+        // Enhanced Form Handling
+        function setupContactForm() {
+            const form = document.getElementById('contactForm');
+            const submitBtn = form.querySelector('.submit-btn');
+            
+            form.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                // Get form data
+                const formData = new FormData(this);
+                const data = Object.fromEntries(formData);
+                
+                // Validate required fields
+                if (!data.name || !data.email || !data.message) {
+                    showNotification('Veuillez remplir tous les champs obligatoires', 'error');
+                    return;
+                }
+                
+                // Email validation
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(data.email)) {
+                    showNotification('Veuillez entrer une adresse email valide', 'error');
+                    return;
+                }
+                
+                const originalText = submitBtn.innerHTML;
+                
+                // Simulate form submission with loading state
+                submitBtn.innerHTML = '<span>⏳ Envoi en cours...</span>';
+                submitBtn.style.opacity = '0.7';
+                submitBtn.disabled = true;
+                
+                try {
+                    // Simulate API call
+                    await new Promise(resolve => setTimeout(resolve, 2000));
+                    
+                    submitBtn.innerHTML = '<span>✅ Message envoyé !</span>';
+                    submitBtn.style.background = 'linear-gradient(135deg, #00b894 0%, #00d4aa 100%)';
+                    
+                    showNotification('Votre message a été envoyé avec succès ! Nous vous répondrons dans les 24h.', 'success');
+                    
+                    setTimeout(() => {
+                        submitBtn.innerHTML = originalText;
+                        submitBtn.style.opacity = '1';
+                        submitBtn.style.background = 'var(--gradient-primary)';
+                        submitBtn.disabled = false;
+                        this.reset();
+                    }, 3000);
+                    
+                } catch (error) {
+                    submitBtn.innerHTML = '<span>❌ Erreur</span>';
+                    showNotification('Erreur lors de l\'envoi. Veuillez réessayer.', 'error');
+                    
+                    setTimeout(() => {
+                        submitBtn.innerHTML = originalText;
+                        submitBtn.style.opacity = '1';
+                        submitBtn.disabled = false;
+                    }, 3000);
+                }
+            });
+        }
+
+        // Notification System
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.innerHTML = `
+                <div class="notification-content">
+                    <span class="notification-icon">${type === 'success' ? '✅' : type === 'error' ? '❌' : 'ℹ️'}</span>
+                    <span class="notification-message">${message}</span>
+                </div>
+            `;
+            
+            // Add notification styles
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: ${type === 'success' ? 'var(--gradient-primary)' : type === 'error' ? 'linear-gradient(135deg, #ff4757, #ff6b7d)' : 'var(--card-bg)'};
+                color: white;
+                padding: 1rem 1.5rem;
+                border-radius: 15px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+                z-index: 10001;
+                transform: translateX(400px);
+                transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+                max-width: 400px;
+                backdrop-filter: blur(10px);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Animate in
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+            }, 100);
+            
+            // Auto remove
+            setTimeout(() => {
+                notification.style.transform = 'translateX(400px)';
+                setTimeout(() => {
+                    notification.remove();
+                }, 400);
+            }, 5000);
+        }
+
+        // Enhanced Logo Animation
+        function setupLogoAnimations() {
+            const logoImg = document.querySelector('.logo-img');
+            const footerLogoImg = document.querySelector('.footer-logo-img');
+            
+            [logoImg, footerLogoImg].forEach(logo => {
+                if (logo) {
+                    logo.addEventListener('mouseenter', () => {
+                        logo.style.transform = 'scale(1.2) rotate(360deg)';
+                        logo.style.boxShadow = '0 15px 40px rgba(0, 212, 170, 0.6)';
+                        logo.style.filter = 'brightness(1.2)';
+                    });
+                    
+                    logo.addEventListener('mouseleave', () => {
+                        logo.style.transform = 'scale(1) rotate(0deg)';
+                        logo.style.boxShadow = '0 4px 15px rgba(0, 212, 170, 0.2)';
+                        logo.style.filter = 'brightness(1)';
+                    });
+                }
+            });
+        }
+
+        // Parallax Effects
+        function setupParallaxEffects() {
+            window.addEventListener('scroll', () => {
+                const scrolled = window.pageYOffset;
+                const parallaxElements = document.querySelectorAll('.floating-circle');
+                
+                parallaxElements.forEach((el, index) => {
+                    const speed = 0.3 + (index * 0.1);
+                    const rotation = scrolled * 0.05;
+                    el.style.transform = `translateY(${scrolled * speed}px) rotate(${rotation}deg)`;
+                });
+
+                // Hero parallax
+                const hero = document.querySelector('.hero');
+                if (hero) {
+                    const heroOffset = scrolled * 0.5;
+                    hero.style.transform = `translateY(${heroOffset}px)`;
+                }
+            });
+        }
+
+        // Service Card Interactions
+        function setupServiceCardAnimations() {
+            document.querySelectorAll('.service-card').forEach((card, index) => {
+                card.addEventListener('mouseenter', () => {
+                    const randomTilt = (Math.random() - 0.5) * 10;
+                    card.style.transform = `translateY(-15px) scale(1.02) rotateX(${randomTilt}deg) rotateY(${randomTilt * 0.5}deg)`;
+                    card.style.zIndex = '10';
+                });
+                
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'translateY(0) scale(1) rotateX(0deg) rotateY(0deg)';
+                    card.style.zIndex = '1';
+                });
+
+                // Stagger animation delay
+                card.style.animationDelay = (index * 0.1) + 's';
+            });
+        }
+
+        // Project Card Hover Effects
+        function setupProjectCardAnimations() {
+            document.querySelectorAll('.project-card').forEach(card => {
+                const overlay = card.querySelector('.project-overlay');
+                const image = card.querySelector('.project-image');
+                
+                card.addEventListener('mouseenter', () => {
+                    image.style.transform = 'scale(1.1)';
+                    image.style.filter = 'brightness(0.7)';
+                });
+                
+                card.addEventListener('mouseleave', () => {
+                    image.style.transform = 'scale(1)';
+                    image.style.filter = 'brightness(1)';
+                });
+            });
+        }
+
+        // Performance Monitor
+        function setupPerformanceMonitor() {
+            // Monitor scroll performance
+            let scrollTimeout;
+            window.addEventListener('scroll', () => {
+                if (scrollTimeout) {
+                    clearTimeout(scrollTimeout);
+                }
+                scrollTimeout = setTimeout(() => {
+                    performanceMetrics.interactive = performance.now();
+                }, 150);
+            });
+
+            // Log performance metrics
+            setTimeout(() => {
+                console.log('🚀 FNT Performance Metrics:', performanceMetrics);
+            }, 5000);
+        }
+
+        // Dynamic Title Glow Effect
+        function setupDynamicGlow() {
+            const heroTitle = document.querySelector('.hero-title');
+            if (heroTitle) {
+                let glowIntensity = 20;
+                let increasing = true;
+                
+                setInterval(() => {
+                    if (increasing) {
+                        glowIntensity += 2;
+                        if (glowIntensity >= 50) increasing = false;
+                    } else {
+                        glowIntensity -= 2;
+                        if (glowIntensity <= 20) increasing = true;
+                    }
+                    
+                    heroTitle.style.filter = `drop-shadow(0 0 ${glowIntensity}px rgba(0, 212, 170, ${0.3 + (glowIntensity - 20) / 100}))`;
+                }, 100);
+            }
+        }
+
+        // Initialize all animations and effects
+        function initializeAnimations() {
+            createMatrixRain();
+            setupNavigation();
+            setupScrollAnimations();
+            createAdvancedParticles();
+            initTypingEffect();
+            setupContactForm();
+            setupLogoAnimations();
+            setupParallaxEffects();
+            setupServiceCardAnimations();
+            setupProjectCardAnimations();
+            setupPerformanceMonitor();
+            setupDynamicGlow();
+            animateCode();
+            
+            // Mark as interactive
+            performanceMetrics.interactive = performance.now();
+            console.log('🔥 FNT Ultra-Performance Website Loaded!');
+        }
+
+        // Preload critical resources
+        function preloadResources() {
+            const criticalImages = [
+                'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
+                'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80'
+            ];
+            
+            criticalImages.forEach(src => {
+                const img = new Image();
+                img.src = src;
+            });
+        }
+
+        // Start preloading immediately
+        preloadResources();
+
+        // Add CSS for notifications
+        const notificationStyles = document.createElement('style');
+        notificationStyles.textContent = `
+            .notification-content {
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                font-weight: 500;
+            }
+            
+            .notification-icon {
+                font-size: 1.2rem;
+            }
+        `;
+        document.head.appendChild(notificationStyles);
+    </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FNT - Fantom Network Technologies | Solutions Digitales Premium</title>
+    <meta name="description" content="Solutions digitales modernes et performantes par Fantom Network Technologies. Développement web, e-commerce, cybersécurité et plus.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-green: #00d4aa;
+            --secondary-green: #00b894;
+            --accent-green: #00ff9f;
+            --dark-bg: #0a0a0a;
+            --darker-bg: #060606;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --border-color: rgba(0, 212, 170, 0.15);
+            --text-primary: #ffffff;
+            --text-secondary: #b3b3b3;
+            --text-muted: #888888;
+            --gradient-primary: linear-gradient(135deg, var(--primary-green) 0%, var(--secondary-green) 100%);
+            --gradient-text: linear-gradient(135deg, var(--primary-green) 0%, #ffffff 50%, var(--secondary-green) 100%);
+        }
+        
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background: var(--dark-bg);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Performance optimizations */
+        .performance-indicator {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 15px;
+            background: rgba(0, 212, 170, 0.1);
+            border: 1px solid rgba(0, 212, 170, 0.3);
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+            font-size: 0.8rem;
+            color: var(--primary-green);
+            opacity: 0;
+            animation: fadeInSlide 2s ease-out 1s forwards;
+        }
+
+        .performance-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent-green);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes fadeInSlide {
+            to { opacity: 1; transform: translateX(0); }
+            from { transform: translateX(100px); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+        
+        /* Enhanced Animated Background with Matrix Effect */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -3;
+            background: 
+                radial-gradient(ellipse at top, #1a1a2e 0%, #16213e 25%, #0a0a0a 70%),
+                linear-gradient(45deg, rgba(0, 212, 170, 0.02) 0%, transparent 50%);
+        }
+        
+        .animated-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(0, 212, 170, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(0, 212, 170, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(0, 255, 159, 0.05) 0%, transparent 50%);
+            animation: backgroundPulse 12s ease-in-out infinite alternate;
+        }
+        
+        @keyframes backgroundPulse {
+            0% { opacity: 0.2; transform: scale(1); }
+            100% { opacity: 0.6; transform: scale(1.1); }
+        }
+        
+        /* Matrix Code Rain */
+        .matrix-rain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            opacity: 0.03;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: var(--primary-green);
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .matrix-column {
+            position: absolute;
+            top: -100px;
+            white-space: nowrap;
+            animation: matrixFall linear infinite;
+        }
+
+        @keyframes matrixFall {
+            to { transform: translateY(100vh); }
+        }
+        
+        /* Ultra-Premium Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.5rem 3rem;
+            background: rgba(6, 6, 6, 0.85);
+            backdrop-filter: blur(30px);
+            border-bottom: 1px solid var(--border-color);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            -webkit-backdrop-filter: blur(30px);
+        }
+        
+        .navbar.scrolled {
+            background: rgba(6, 6, 6, 0.95);
+            border-bottom-color: rgba(0, 212, 170, 0.4);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+            transform: translateY(0);
+        }
+        
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .logo-img {
+            width: 55px;
+            height: 55px;
+            background: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTUiIGhlaWdodD0iNTUiIHZpZXdCb3g9IjAgMCA1NSA1NSIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8IS0tIERhcmsgYmFja2dyb3VuZCB3aXRoIGdyZWVuIGJvcmRlciAtLT4KICA8cmVjdCB3aWR0aD0iNTUiIGhlaWdodD0iNTUiIHJ4PSIxMiIgZmlsbD0iIzBhMGEwYSIgc3Ryb2tlPSIjMDBkNGFhIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8IS0tIEhvb2RlZCBmaWd1cmUgLS0+CiAgPHBhdGggZD0iTTI3LjUgOC41QzMxIDguNSAzNiAxMSAzOS41IDE2QzQxIDIwIDQwIDE4IDM4LjUgMjAuNUMzNyAyMyAzNCAyNCAzMSAyNEgyNEMyMSAyNCAyMCAyNSAyMC41IDI3LjVMMjcuNSA0Ni41QzI3LjUgNDYuNSAzNC41IDI3LjUgMzQuNSAyNy41QzM3IDI3LjUgMzkgMjUgMzkgMjIuNUM0MCAyMCA0MC41IDEyIDM2IDkuNUMzMyA4IDMwIDguNSAyNy41IDguNVoiIGZpbGw9IiM2MGE1ZmEiLz4KICA8IS0tIEhvb2QgLS0+CiAgPHBhdGggZD0iTTI3LjUgOC41QzMxIDguNSAzNiAxMSAzOS41IDE2QzM1IDEwIDMxIDEwIDI3LjUgOC41WiIgZmlsbD0iIzNmM2YzZiIvPgogIDwhLS0gRXllcyAtLT4KICA8Y2lyY2xlIGN4PSIyNCIgY3k9IjE4IiByPSIyIiBmaWxsPSIjMDBkNGFhIi8+CiAgPGNpcmNsZSBjeD0iMzEiIGN5PSIxOCIgcj0iMiIgZmlsbD0iIzAwZDRhYSIvPgogIDwhLS0gRk5UIHRleHQgLS0+CiAgPHRleHQgeD0iMjcuNSIgeT0iNDIiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiNmZmZmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkZOVDwvdGV4dD4KPC9zdmc+') center/cover;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 212, 170, 0.2);
+            cursor: pointer;
+        }
+        
+        .logo-img:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 8px 25px rgba(0, 212, 170, 0.4);
+        }
+        
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 900;
+            background: var(--gradient-text);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+        
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            padding: 0.5rem 0;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary-green);
+            transform: translateY(-2px);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 50%;
+            background: var(--gradient-primary);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            flex-direction: column;
+            gap: 4px;
+            padding: 10px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+        }
+
+        .mobile-menu-btn span {
+            width: 25px;
+            height: 2px;
+            background: var(--primary-green);
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 300px;
+            height: 100vh;
+            background: rgba(6, 6, 6, 0.98);
+            backdrop-filter: blur(20px);
+            padding: 6rem 2rem 2rem;
+            transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 999;
+        }
+
+        .mobile-menu.open {
+            right: 0;
+        }
+
+        .mobile-menu ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .mobile-menu a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .mobile-menu a:hover {
+            color: var(--primary-green);
+        }
+        
+        /* Section Base Styles */
+        .section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 6rem 3rem;
+            position: relative;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        
+        .section-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 2rem;
+            background: var(--gradient-text);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            width: 60px;
+            height: 3px;
+            background: var(--gradient-primary);
+            border-radius: 3px;
+            transform: translateX(-50%);
+        }
+        
+        .section-subtitle {
+            font-size: 1.3rem;
+            text-align: center;
+            color: var(--text-secondary);
+            margin-bottom: 4rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 300;
+            line-height: 1.7;
+        }
+        
+        /* HERO SECTION - Ultra Enhanced */
+        .hero {
+            background: 
+                linear-gradient(135deg, rgba(0, 212, 170, 0.05) 0%, transparent 50%),
+                radial-gradient(ellipse at center, rgba(0, 255, 159, 0.03) 0%, transparent 70%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, rgba(0, 212, 170, 0.1), transparent);
+            animation: heroRotate 20s linear infinite;
+            opacity: 0.3;
+        }
+
+        @keyframes heroRotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .hero-content {
+            text-align: center;
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-title {
+            font-size: 5.5rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            background: var(--gradient-text);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+            animation: titleGlow 3s ease-in-out infinite alternate;
+            position: relative;
+        }
+
+        .hero-title::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--gradient-text);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: blur(20px);
+            opacity: 0.3;
+            z-index: -1;
+        }
+        
+        @keyframes titleGlow {
+            from { 
+                filter: drop-shadow(0 0 20px rgba(0, 212, 170, 0.3));
+                transform: scale(1);
+            }
+            to { 
+                filter: drop-shadow(0 0 40px rgba(0, 212, 170, 0.6));
+                transform: scale(1.02);
+            }
+        }
+        
+        .hero-subtitle {
+            font-size: 1.4rem;
+            margin-bottom: 3rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+            line-height: 1.6;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .typing-effect {
+            display: inline-block;
+            border-right: 2px solid var(--primary-green);
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% { border-color: var(--primary-green); }
+            51%, 100% { border-color: transparent; }
+        }
+        
+        .hero-cta {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 4rem;
+        }
+        
+        .cta-primary, .cta-secondary {
+            padding: 1.2rem 3rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-primary {
+            background: var(--gradient-primary);
+            color: #ffffff;
+            box-shadow: 0 10px 40px rgba(0, 212, 170, 0.3);
+            border: 2px solid transparent;
+        }
+
+        .cta-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .cta-primary:hover::before {
+            left: 100%;
+        }
+        
+        .cta-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 60px rgba(0, 212, 170, 0.4);
+        }
+        
+        .cta-secondary {
+            border: 2px solid var(--primary-green);
+            color: var(--primary-green);
+            background: transparent;
+            backdrop-filter: blur(10px);
+        }
+        
+        .cta-secondary:hover {
+            background: var(--primary-green);
+            color: #ffffff;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0, 212, 170, 0.3);
+        }
+
+        /* Hero Stats */
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-stat {
+            text-align: center;
+            padding: 2rem;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .hero-stat:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0, 212, 170, 0.3);
+            box-shadow: 0 15px 30px rgba(0, 212, 170, 0.1);
+        }
+
+        .hero-stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-green);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-stat-label {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+        
+        /* PRESENTATION SECTION - Enhanced */
+        .presentation {
+            background: linear-gradient(45deg, rgba(0, 212, 170, 0.02) 0%, transparent 50%);
+        }
+        
+        .presentation-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: center;
+        }
+        
+        .presentation-text h2 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, var(--primary-green), #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .presentation-text p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .team-highlight {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .team-highlight::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 212, 170, 0.1), transparent);
+            transition: left 0.8s ease;
+        }
+
+        .team-highlight:hover::before {
+            left: 100%;
+        }
+
+        .team-highlight h3 {
+            color: var(--primary-green);
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .presentation-visual {
+            position: relative;
+            height: 500px;
+            border-radius: 30px;
+            background: var(--gradient-primary);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .code-animation {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: var(--primary-green);
+            padding: 2rem;
+            overflow: hidden;
+        }
+
+        .code-line {
+            opacity: 0;
+            transform: translateX(-20px);
+            animation: codeAppear 0.5s ease-out forwards;
+            margin-bottom: 5px;
+        }
+
+        @keyframes codeAppear {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        /* SERVICES SECTION - Revolutionary */
+        .services {
+            background: 
+                linear-gradient(180deg, transparent 0%, rgba(0, 212, 170, 0.03) 100%),
+                radial-gradient(ellipse at center, rgba(0, 255, 159, 0.02) 0%, transparent 70%);
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+        
+        .service-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 25px;
+            padding: 3.5rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-primary);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+        
+        .service-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: conic-gradient(from 0deg, transparent, rgba(0, 212, 170, 0.1), transparent);
+            border-radius: 50%;
+            transition: all 0.6s ease;
+            opacity: 0;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            border-color: rgba(0, 212, 170, 0.4);
+            box-shadow: 0 30px 60px rgba(0, 212, 170, 0.2);
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .service-card:hover::after {
+            opacity: 1;
+            animation: serviceRotate 3s linear infinite;
+        }
+        
+        @keyframes serviceRotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .service-header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--gradient-primary);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 8px 25px rgba(0, 212, 170, 0.25);
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover .service-icon {
+            transform: scale(1.1) rotate(10deg);
+        }
+        
+        .service-card h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        
+        .service-card p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .service-price {
+            display: inline-block;
+            background: rgba(0, 212, 170, 0.1);
+            color: var(--primary-green);
+            padding: 0.5rem 1rem;
+            border-radius: 15px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .service-features {
+            list-style: none;
+        }
+        
+        .service-features li {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 0.8rem;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+        
+        .service-features li::before {
+            content: '✓';
+            color: var(--primary-green);
+            font-weight: bold;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        /* PROJECT SHOWCASE - Image Gallery */
+        .projects-showcase {
+            background: linear-gradient(45deg, rgba(0, 212, 170, 0.02) 0%, transparent 100%);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-top: 4rem;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 25px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            cursor: pointer;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(0, 212, 170, 0.3);
+            box-shadow: 0 25px 50px rgba(0, 212, 170, 0.15);
+        }
+
+        .project-image {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .project-card:hover .project-image::before {
+            left: 100%;
+        }
+
+        .project-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(0, 212, 170, 0.8) 0%, rgba(0, 184, 148, 0.9) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: all 0.4s ease;
+        }
+
+        .project-card:hover .project-overlay {
+            opacity: 1;
+        }
+
+        .project-overlay-content {
+            text-align: center;
+            color: white;
+        }
+
+        .project-overlay-content h4 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .view-project-btn {
+            padding: 0.8rem 2rem;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid white;
+            border-radius: 25px;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .view-project-btn:hover {
+            background: white;
+            color: var(--primary-green);
+        }
+
+        .project-info {
+            padding: 2.5rem;
+        }
+
+        .project-info h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .project-info p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .tech-tag {
+            padding: 0.4rem 1rem;
+            background: rgba(0, 212, 170, 0.1);
+            color: var(--primary-green);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border: 1px solid rgba(0, 212, 170, 0.2);
+        }
+
+        /* CYBERSECURITY SECTION */
+        .cybersecurity {
+            background: 
+                radial-gradient(ellipse at center, rgba(255, 0, 0, 0.02) 0%, transparent 70%),
+                linear-gradient(45deg, rgba(0, 212, 170, 0.02) 0%, transparent 100%);
+        }
+
+        .cyber-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 4rem;
+        }
+
+        .cyber-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cyber-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #ff4757, var(--primary-green));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .cyber-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 71, 87, 0.3);
+            box-shadow: 0 20px 40px rgba(255, 71, 87, 0.15);
+        }
+
+        .cyber-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .cyber-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #ff4757 0%, var(--primary-green) 100%);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 1.8rem;
+            box-shadow: 0 10px 25px rgba(255, 71, 87, 0.25);
+        }
+
+        /* CONTACT SECTION - Ultra Enhanced */
+        .contact {
+            background: 
+                linear-gradient(135deg, rgba(0, 212, 170, 0.05) 0%, transparent 100%),
+                radial-gradient(ellipse at bottom, rgba(0, 255, 159, 0.03) 0%, transparent 70%);
+            min-height: 80vh;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: center;
+        }
+
+        .contact-info {
+            padding: 3rem;
+        }
+
+        .contact-info h2 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, var(--primary-green), #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .contact-info p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            line-height: 1.7;
+        }
+
+        .contact-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-method {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 2rem;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .contact-method:hover {
+            transform: translateX(10px);
+            border-color: rgba(0, 212, 170, 0.3);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .contact-method-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-primary);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .contact-method-info h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .contact-method-info p {
+            color: var(--primary-green);
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .contact-form {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 25px;
+            padding: 3rem;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-form::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--gradient-primary);
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.8rem;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-green);
+            box-shadow: 0 0 20px rgba(0, 212, 170, 0.2);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1.2rem;
+            background: var(--gradient-primary);
+            border: none;
+            border-radius: 15px;
+            color: #ffffff;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .submit-btn:hover::before {
+            left: 100%;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 212, 170, 0.3);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--darker-bg);
+            border-top: 1px solid var(--border-color);
+            padding: 4rem 3rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-primary);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-logo-img {
+            width: 40px;
+            height: 40px;
+            background: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8IS0tIERhcmsgYmFja2dyb3VuZCB3aXRoIGdyZWVuIGJvcmRlciAtLT4KICA8cmVjdCB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHJ4PSIxMCIgZmlsbD0iIzBhMGEwYSIgc3Ryb2tlPSIjMDBkNGFhIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8IS0tIEhvb2RlZCBmaWd1cmUgLS0+CiAgPHBhdGggZD0iTTIwIDZDMjMgNiAyNyA4IDMwIDEyQzMxIDE1IDMwIDEzIDI5IDE1QzI4IDE3IDI2IDE4IDI0IDE4SDE2QzE0IDE4IDEzIDE5IDEzIDIwTDIwIDM0QzIwIDM0IDI2IDIwIDI2IDIwQzI4IDIwIDI5IDE5IDI5IDE3QzMwIDE1IDMwIDkgMjcgN0MyNCA2IDIyIDYgMjAgNloiIGZpbGw9IiM2MGE1ZmEiLz4KICA8IS0tIEhvb2QgLS0+CiAgPHBhdGggZD0iTTIwIDZDMjMgNiAyNyA4IDMwIDEyQzI3IDcgMjMgNyAyMCA2WiIgZmlsbD0iIzNmM2YzZiIvPgogIDwhLS0gRXllcyAtLT4KICA8Y2lyY2xlIGN4PSIxNyIgY3k9IjEzIiByPSIxLjUiIGZpbGw9IiMwMGQ0YWEiLz4KICA8Y2lyY2xlIGN4PSIyMyIgY3k9IjEzIiByPSIxLjUiIGZpbGw9IiMwMGQ0YWEiLz4KICA8IS0tIEZOVCB0ZXh0IC0tPgogIDx0ZXh0IHg9IjIwIiB5PSIzMiIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEwIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iI2ZmZmZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Rk5UPC90ZXh0Pgo8L3N2Zz4K') center/cover;
+            border-radius: 10px;
+        }
+
+        .footer-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: var(--gradient-text);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .footer p {
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .footer-highlight {
+            color: var(--primary-green);
+            font-weight: 600;
+        }
+
+        /* Social Links */
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            transform: translateY(-5px);
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: 0 10px 25px rgba(0, 212, 170, 0.3);
+        }
+
+        /* Floating Elements */
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .floating-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0, 212, 170, 0.1) 0%, transparent 70%);
+            animation: float 15s infinite linear;
+        }
+
+        .floating-circle:nth-child(1) {
+            width: 100px;
+            height: 100px;
+            top: 20%;
+            left: 10%;
+            animation-delay: -2s;
+        }
+
+        .floating-circle:nth-child(2) {
+            width: 150px;
+            height: 150px;
+            top: 60%;
+            right: 10%;
+            animation-delay: -8s;
+        }
+
+        .floating-circle:nth-child(3) {
+            width: 80px;
+            height: 80px;
+            bottom: 30%;
+            left: 20%;
+            animation-delay: -12s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+                opacity: 0.3;
+            }
+            50% {
+                transform: translateY(-20px) rotate(180deg);
+                opacity: 0.8;
+            }
+        }
+
+        /* Scroll Animations */
+        .scroll-animate {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .scroll-animate.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .scroll-animate-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .scroll-animate-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .scroll-animate-right {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .scroll-animate-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 1200px) {
+            .container {
+                max-width: 95%;
+            }
+            
+            .section {
+                padding: 4rem 2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem 2rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: flex;
+            }
+            
+            .logo-text {
+                font-size: 1.5rem;
+            }
+            
+            .hero-title {
+                font-size: 3.5rem;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+            
+            .section-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .presentation-grid,
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .hero-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .services-grid,
+            .projects-grid,
+            .cyber-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-cta {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+            }
+
+            .cta-primary, .cta-secondary {
+                width: 100%;
+                max-width: 300px;
+                text-align: center;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--darker-bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gradient-primary);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, var(--secondary-green) 0%, var(--primary-green) 100%);
+        }
+
+        /* Loading Animation */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--dark-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            opacity: 1;
+            transition: opacity 0.5s ease;
+        }
+
+        .loading-overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loading-content {
+            text-align: center;
+        }
+
+        .loading-logo {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 2rem;
+            animation: loadingPulse 2s infinite;
+        }
+
+        .loading-text {
+            font-size: 1.2rem;
+            color: var(--primary-green);
+            font-weight: 600;
+        }
+
+        @keyframes loadingPulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.7; }
+        }
+
+        /* Performance Optimizations */
+        .gpu-accelerated {
+            transform: translateZ(0);
+            will-change: transform;
+        }
+
+        .preload-hidden {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Performance Indicator -->
+    <div class="performance-indicator">
+        <div class="performance-dot"></div>
+        <span>Ultra Performance Mode</span>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="loading-logo">
+                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCA4MCA4MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cmVjdCB3aWR0aD0iODAiIGhlaWdodD0iODAiIHJ4PSIyMCIgZmlsbD0iIzBhMGEwYSIgc3Ryb2tlPSIjMDBkNGFhIiBzdHJva2Utd2lkdGg9IjMiLz4KICA8cGF0aCBkPSJNNDAgMTJDNDYgMTIgNTQgMTYgNjAgMjRDNjIgMzAgNjAgMjYgNTggMzBDNTYgMzQgNTIgMzYgNDggMzZIMzJDMjggMzYgMjYgMzggMjYgNDBMNDAgNjhDNDAgNjggNTIgNDAgNTIgNDBDNTYgNDAgNTggMzggNTggMzRDNjAgMzAgNjAgMTggNTQgMTRDNDggMTIgNDQgMTIgNDAgMTJaIiBmaWxsPSIjNjBhNWZhIi8+CiAgPHBhdGggZD0iTTQwIDEyQzQ2IDEyIDU0IDE2IDYwIDI0QzU0IDE0IDQ2IDE0IDQwIDEyWiIgZmlsbD0iIzNmM2YzZiIvPgogIDxjaXJjbGUgY3g9IjM0IiBjeT0iMjYiIHI9IjMiIGZpbGw9IiMwMGQ0YWEiLz4KICA8Y2lyY2xlIGN4PSI0NiIgY3k9IjI2IiByPSIzIiBmaWxsPSIjMDBkNGFhIi8+CiAgPHRleHQgeD0iNDAiIHk9IjYwIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjZmZmZmZmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5GTlQ8L3RleHQ+Cjwvc3ZnPgo=" alt="FNT Logo">
+            </div>
+            <div class="loading-text">Chargement de l'excellence...</div>
+        </div>
+    </div>
+
+    <div class="animated-bg"></div>
+    
+    <!-- Matrix Rain Effect -->
+    <div class="matrix-rain" id="matrixRain"></div>
+    
+    <div class="floating-elements">
+        <div class="floating-circle"></div>
+        <div class="floating-circle"></div>
+        <div class="floating-circle"></div>
+    </div>
+    
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo-container">
+                <div class="logo-img"></div>
+                <div class="logo-text">FNT</div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#hero">Accueil</a></li>
+                <li><a href="#presentation">À Propos</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#projects">Projets</a></li>
+                <li><a href="#cybersecurity">Cybersécurité</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <ul>
+            <li><a href="#hero">Accueil</a></li>
+            <li><a href="#presentation">À Propos</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#projects">Projets</a></li>
+            <li><a href="#cybersecurity">Cybersécurité</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </div>
+    
+    <!-- HERO SECTION -->
+    <section id="hero" class="section hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">FANTOM NETWORK<br>TECHNOLOGIES</h1>
+                <p class="hero-subtitle">
+                    Solutions digitales modernes, puissantes et sur-mesure qui transforment vos idées en projets concrets et performants. 
+                    <span class="typing-effect">Nous créons l'avenir numérique de l'Afrique.</span>
+                </p>
+                <div class="hero-cta">
+                    <a href="#contact" class="cta-primary">Démarrer votre projet</a>
+                    <a href="#services" class="cta-secondary">Découvrir nos services</a>
+                </div>
+                
+                <!-- Hero Stats -->
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <span class="hero-stat-number">10+</span>
+                        <span class="hero-stat-label">Projets réalisés</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="hero-stat-number">1</span>
+                        <span class="hero-stat-label">Année d'expérience</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="hero-stat-number">24/7</span>
+                        <span class="hero-stat-label">Support technique</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="hero-stat-number">100%</span>
+                        <span class="hero-stat-label">Satisfaction client</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- PRESENTATION SECTION -->
+    <section id="presentation" class="section presentation scroll-animate">
+        <div class="container">
+            <div class="presentation-grid">
+                <div class="presentation-text">
+                    <h2>Vision & Mission</h2>
+                    <p>Bienvenue chez Fantom Network Technologies (FNT), une entreprise fondée par <strong>EcoFantom47</strong>, développeur passionné et hacker éthique visionnaire, accompagné de ses collaborateurs talentueux.</p>
+                    
+                    <div class="team-highlight">
+                        <h3>🚀 Notre Équipe</h3>
+                        <p>Dirigée par EcoFantom47 et soutenue par une équipe de collaborateurs spécialisés, nous combinons expertise technique, créativité et vision stratégique pour livrer des solutions digitales exceptionnelles.</p>
+                    </div>
+
+                    <p>Notre mission : accompagner entrepreneurs, créateurs et entreprises à prendre une place forte dans l'univers numérique, grâce à des outils technologiques innovants et accessibles.</p>
+                    <p>Nous croyons en un futur digital africain fort, inclusif, et porteur de succès.</p>
+                </div>
+                <div class="presentation-visual">
+                    <div class="code-animation" id="codeAnimation">
+                        <!-- Code lines will be generated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- SERVICES SECTION -->
+    <section id="services" class="section services scroll-animate">
+        <div class="container">
+            <h2 class="section-title">Nos Services Premium</h2>
+            <p class="section-subtitle">Des solutions complètes pour transformer votre présence digitale avec des tarifs adaptés au marché africain</p>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-icon">🌐</div>
+                        <h3>Développement Web</h3>
+                    </div>
+                    <div class="service-price">À partir de 150 000 FCFA</div>
+                    <p>Conception et réalisation de sites web vitrines, portfolios, blogs ou plateformes complexes, adaptés à tous les écrans avec les dernières technologies.</p>
+                    <ul class="service-features">
+                        <li>Sites responsive et modernes</li>
+                        <li>Technologies React, Vue.js, WordPress</li>
+                        <li>Optimisation SEO intégrée</li>
+                        <li>Interface administrateur intuitive</li>
+                        <li>Hébergement et maintenance inclus</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-icon">🛒</div>
+                        <h3>E-commerce</h3>
+                    </div>
+                    <div class="service-price">À partir de 300 000 FCFA</div>
+                    <p>Création de boutiques en ligne performantes et sécurisées, intégrant les solutions de paiement adaptées au marché local et international.</p>
+                    <ul class="service-features">
+                        <li>Paiement mobile Money et cartes</li>
+                        <li>Gestion des stocks automatisée</li>
+                        <li>Analytics et rapports détaillés</li>
+                        <li>Support multi-devises</li>
+                        <li>Formation équipe incluse</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-icon">🎨</div>
+                        <h3>UI/UX Design</h3>
+                    </div>
+                    <div class="service-price">À partir de 100 000 FCFA</div>
+                    <p>Design d'interfaces intuitives, modernes et ergonomiques pour maximiser l'engagement des utilisateurs et optimiser l'expérience.</p>
+                    <ul class="service-features">
+                        <li>Recherche utilisateur approfondie</li>
+                        <li>Prototypage et wireframes</li>
+                        <li>Tests d'utilisabilité</li>
+                        <li>Design system cohérent</li>
+                        <li>Versions mobile et desktop</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-icon">📈</div>
+                        <h3>SEO & Marketing Digital</h3>
+                    </div>
+                    <div class="service-price">À partir de 75 000 FCFA/mois</div>
+                    <p>Optimisation du référencement naturel, audits techniques, stratégie de contenu et accompagnement marketing pour booster votre visibilité.</p>
+                    <ul class="service-features">
+                        <li>Audit SEO complet</li>
+                        <li>Stratégie de contenu ciblée</li>
+                        <li>Campagnes publicitaires</li>
+                        <li>Analytics et suivi ROI</li>
+                        <li>Rapports mensuels détaillés</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-icon">🔧</div>
+                        <h3>Maintenance & Support</h3>
+                    </div>
+                    <div class="service-price">À partir de 25 000 FCFA/mois</div>
+                    <p>Mises à jour régulières, surveillance, sécurisation et assistance pour garantir la pérennité et la performance de vos plateformes.</p>
+                    <ul class="service-features">
+                        <li>Monitoring 24/7</li>
+                        <li>Sauvegardes automatiques</li>
+                        <li>Mises à jour de sécurité</li>
+                        <li>Support technique prioritaire</li>
+                        <li>Interventions d'urgence</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-icon">⚡</div>
+                        <h3>Automatisation</h3>
+                    </div>
+                    <div class="service-price">Sur devis personnalisé</div>
+                    <p>Développement d'outils personnalisés pour automatiser vos processus internes, améliorer la productivité et réduire les erreurs.</p>
+                    <ul class="service-features">
+                        <li>Scripts d'automatisation</li>
+                        <li>Intégrations API</li>
+                        <li>Workflows personnalisés</li>
+                        <li>Reporting automatisé</li>
+                        <li>Formation équipe incluse</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS SHOWCASE SECTION -->
+    <section id="projects" class="section projects-showcase scroll-animate">
+        <div class="container">
+            <h2 class="section-title">Nos Réalisations</h2>
+            <p class="section-subtitle">Découvrez quelques-uns de nos projets qui ont marqué nos clients et transformé leur présence digitale</p>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-image" style="background-image: url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80');">
+                        <div class="project-overlay">
+                            <div class="project-overlay-content">
+                                <h4>École Numérique</h4>
+                                <a href="#" class="view-project-btn">Voir le projet</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <h3>Plateforme Éducative Moderne</h3>
+                        <p>Site complet pour une école privée, incluant la gestion des inscriptions, des notes, un portail parent-élève intégré et un système de paiement sécurisé.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">Node.js</span>
+                            <span class="tech-tag">MongoDB</span>
+                            <span class="tech-tag">Responsive</span>
+                            <span class="tech-tag">Paiement Mobile</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image" style="background-image: url('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80');">
+                        <div class="project-overlay">
+                            <div class="project-overlay-content">
+                                <h4>Boutique Premium</h4>
+                                <a href="#" class="view-project-btn">Voir le projet</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <h3>E-commerce Africain Premium</h3>
+                        <p>Plateforme e-commerce pour une marque de vêtements locale avec paiement mobile money, gestion avancée des stocks et dashboard analytics en temps réel.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">WordPress</span>
+                            <span class="tech-tag">WooCommerce</span>
+                            <span class="tech-tag">Mobile Money</span>
+                            <span class="tech-tag">SEO Premium</span>
+                            <span class="tech-tag">Analytics</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image" style="background-image: url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80');">
+                        <div class="project-overlay">
+                            <div class="project-overlay-content">
+                                <h4>Tech Blog</h4>
+                                <a href="#" class="view-project-btn">Voir le projet</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <h3>Blog Tech Ultra-Moderne</h3>
+                        <p>Blog technologique en mode sombre, orienté cybersécurité et innovation avec système de commentaires avancé, newsletter automatisée et optimisation SEO poussée.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Next.js</span>
+                            <span class="tech-tag">Dark Mode</span>
+                            <span class="tech-tag">SEO Premium</span>
+                            <span class="tech-tag">Newsletter</span>
+                            <span class="tech-tag">Comments</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image" style="background-image: url('https://images.unsplash.com/photo-1��7356165837-eb862c8b824e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80');">
+                        <div class="project-overlay">
+                            <div class="project-overlay-content">
+                                <h4>Portfolio Créatif</h4>
+                                <a href="#" class="view-project-btn">Voir le projet</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <h3>Portfolio Artistique Interactif</h3>
+                        <p>Site vitrine pour artiste indépendant avec galerie interactive immersive, intégration médias haute qualité et système de commande personnalisée.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Vue.js</span>
+                            <span class="tech-tag">Gallery 3D</span>
+                            <span class="tech-tag">Animations</span>
+                            <span class="tech-tag">Contact Pro</span>
+                            <span class="tech-tag">Media HD</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image" style="background-image: url('https://images.unsplash.com/photo-1551434678-e076c223a692?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80');">
+                        <div class="project-overlay">
+                            <div class="project-overlay-content">
+                                <h4>Dashboard Analytics</h4>
+                                <a href="#" class="view-project-btn">Voir le projet</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <h3>Système de Gestion Avancé</h3>
+                        <p>Dashboard complet pour PME avec gestion financière, suivi des stocks, CRM intégré et reporting automatisé. Interface ultra-intuitive et sécurisée.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">Dashboard</span>
+                            <span class="tech-tag">CRM</span>
+                            <span class="tech-tag">Analytics</span>
+                            <span class="tech-tag">Security</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image" style="background-image: url('https://images.unsplash.com/photo-1563013544-824ae1b704d3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80');">
+                        <div class="project-overlay">
+                            <div class="project-overlay-content">
+                                <h4>App Mobile</h4>
+                                <a href="#" class="view-project-btn">Voir le projet</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <h3>Application Mobile Innovante</h3>
+                        <p>Application mobile cross-platform pour startup fintech avec fonctionnalités de paiement, portefeuille électronique et interface utilisateur primée.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">React Native</span>
+                            <span class="tech-tag">Fintech</span>
+                            <span class="tech-tag">Mobile Pay</span>
+                            <span class="tech-tag">Cross-platform</span>
+                            <span class="tech-tag">UI/UX</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CYBERSECURITY SECTION -->
+    <section id="cybersecurity" class="section cybersecurity scroll-animate">
+        <div class="container">
+            <h2 class="section-title">Cybersécurité & Hacking Éthique</h2>
+            <p class="section-subtitle">Expertise en sécurité informatique pour protéger votre infrastructure digitale contre les menaces modernes</p>
+            <div class="cyber-grid">
+                <div class="cyber-card">
+                    <div class="cyber-icon">🛡️</div>
+                    <h3>Audit de Sécurité</h3>
+                    <p>Évaluation complète de vos systèmes pour identifier les vulnérabilités et proposer des solutions de correction adaptées à votre infrastructure.</p>
+                </div>
+                <div class="cyber-card">
+                    <div class="cyber-icon">🔍</div>
+                    <h3>Tests de Pénétration</h3>
+                    <p>Simulation d'attaques contrôlées pour tester la résistance de vos systèmes et améliorer votre posture de sécurité globale.</p>
+                </div>
+                <div class="cyber-card">
+                    <div class="cyber-icon">🔒</div>
+                    <h3>Sécurisation Web</h3>
+                    <p>Implémentation de mesures de sécurité avancées pour protéger vos applications web contre les attaques courantes (XSS, CSRF, injection SQL).</p>
+                </div>
+                <div class="cyber-card">
+                    <div class="cyber-icon">⚠️</div>
+                    <h3>Réponse aux Incidents</h3>
+                    <p>Intervention rapide en cas de breach de sécurité, analyse forensique et mise en place de mesures correctives pour éviter la récidive.</p>
+                </div>
+                <div class="cyber-card">
+                    <div class="cyber-icon">🎓</div>
+                    <h3>Formation Sécurité</h3>
+                    <p>Sessions de sensibilisation pour vos équipes sur les bonnes pratiques de sécurité et la prévention des attaques sociales.</p>
+                </div>
+                <div class="cyber-card">
+                    <div class="cyber-icon">📊</div>
+                    <h3>Conformité GDPR</h3>
+                    <p>Mise en conformité avec les réglementations sur la protection des données et implémentation des mesures de privacy by design.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="section contact scroll-animate">
+        <div class="container">
+            <h2 class="section-title">Parlons de Votre Projet</h2>
+            <p class="section-subtitle">Prêt à transformer vos idées en réalité digitale ? Contactez-nous dès maintenant pour une consultation gratuite</p>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h2>Commençons Ensemble</h2>
+                    <p>Vous avez une idée ? Un projet à lancer ? Nous sommes là pour vous accompagner dans votre transformation digitale. Contactez-nous pour une première discussion sans engagement.</p>
+                    <div class="contact-methods">
+                        <div class="contact-method" onclick="window.open('mailto:contact@fnt.tech', '_blank')">
+                            <div class="contact-method-icon">📧</div>
+                            <div class="contact-method-info">
+                                <h3>Email Professionnel</h3>
+                                <p>contact@fnt.tech</p>
+                            </div>
+                        </div>
+                        <div class="contact-method" onclick="window.open('https://wa.me/22892077054', '_blank')">
+                            <div class="contact-method-icon">📱</div>
+                            <div class="contact-method-info">
+                                <h3>WhatsApp Business</h3>
+                                <p>+228 92 07 70 54</p>
+                            </div>
+                        </div>
+                        <div class="contact-method">
+                            <div class="contact-method-icon">🕒</div>
+                            <div class="contact-method-info">
+                                <h3>Disponibilité</h3>
+                                <p>Lun-Dim, 8h-22h</p>
+                            </div>
+                        </div>
+                        <div class="contact-method">
+                            <div class="contact-method-icon">🌍</div>
+                            <div class="contact-method-info">
+                                <h3>Zone de Couverture</h3>
+                                <p>Afrique & International</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Nom complet *</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Téléphone</label>
+                            <input type="tel" id="phone" name="phone" placeholder="+228 XX XX XX XX">
+                        </div>
+                        <div class="form-group">
+                            <label for="service">Service souhaité</label>
+                            <select id="service" name="service">
+                                <option value="">Sélectionnez un service</option>
+                                <option value="web">Développement Web</option>
+                                <option value="ecommerce">E-commerce</option>
+                                <option value="design">UI/UX Design</option>
+                                <option value="seo">SEO & Marketing</option>
+                                <option value="maintenance">Maintenance & Support</option>
+                                <option value="automation">Automatisation</option>
+                                <option value="cybersecurity">Cybersécurité</option>
+                                <option value="consultation">Consultation</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="budget">Budget approximatif</label>
+                            <select id="budget" name="budget">
+                                <option value="">Sélectionnez votre budget</option>
+                                <option value="50-150">50 000 - 150 000 FCFA</option>
+                                <option value="150-300">150 000 - 300 000 FCFA</option>
+                                <option value="300-500">300 000 - 500 000 FCFA</option>
+                                <option value="500-1000">500 000 - 1 000 000 FCFA</option>
+                                <option value="1000+">1 000 000+ FCFA</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Décrivez votre projet *</label>
+                            <textarea id="message" name="message" placeholder="Parlez-nous de votre projet, vos objectifs, votre délai souhaité..." required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">
+                            <span>Envoyer ma demande</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <div class="footer-logo-img"></div>
+                <div class="footer-text">FANTOM NETWORK TECHNOLOGIES</div>
+            </div>
+            
+            <div class="social-links">
+                <a href="#" class="social-link" title="Facebook">📘</a>
+                <a href="#" class="social-link" title="Twitter">🐦</a>
+                <a href="#" class="social-link" title="LinkedIn">💼</a>
+                <a href="#" class="social-link" title="Instagram">📷</a>
+                <a href="#" class="social-link" title="GitHub">⚡</a>
+            </div>
+            
+            <p>&copy; 2024 Fantom Network Technologies. Tous droits réservés.</p>
+            <p>Fondé par <span class="footer-highlight">EcoFantom47</span> - Hacker Éthique & Développeur Visionnaire</p>
+            <p>Avec le soutien de collaborateurs talentueux dédiés à l'excellence digitale</p>
+            <p style="margin-top: 2rem; font-size: 0.9rem;">
+                Solutions digitales premium • Sécurité maximale • Accompagnement personnalisé • Tarifs adaptés à l'Afrique
+            </p>
+        </div>
+    </footer>
+    
